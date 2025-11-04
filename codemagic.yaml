@@ -1,0 +1,14 @@
+workflows:
+  android-workflow:
+    name: Android Build
+    max_build_duration: 30
+    instance_type: linux
+    environment:
+      vars:
+        GRADLE_TASK: assembleDebug
+    scripts:
+      - name: Build Android app
+        script: |
+          ./gradlew $GRADLE_TASK
+    artifacts:
+      - app/build/outputs/**/*.apk
